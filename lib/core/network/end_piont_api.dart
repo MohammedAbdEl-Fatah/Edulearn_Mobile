@@ -15,3 +15,8 @@ class UserEndPoint {
   static const String profileUser = "/user/profile";
   static const String editProfile = "/user/edit-profile";
 }
+
+class CourseEndPoint {
+  CourseEndPoint._();
+  static const String createCourse = "/course/create";
+}

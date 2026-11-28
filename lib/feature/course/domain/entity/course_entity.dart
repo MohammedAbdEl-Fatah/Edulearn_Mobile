@@ -1,17 +1,36 @@
 class CourseEntity {
+  final String id;
+  final String instructorId;
   final String title;
   final String description;
-  final String price;
-  final String thumbnail;
-  final String discount;
+  final num price;
+  final Thumbnail thumbnail;
+  final num discount;
   final String category;
-  
+  final List<dynamic> reviews;
+  final List<dynamic> sessions;
+  final String createdAt;
+  final String updatedAt;
+
   CourseEntity({
+    required this.id,
+    required this.instructorId,
     required this.title,
     required this.description,
     required this.price,
     required this.thumbnail,
     required this.discount,
     required this.category,
+    required this.reviews,
+    required this.sessions,
+    required this.createdAt,
+    required this.updatedAt,
   });
+}
+
+class Thumbnail {
+  final String url;
+  final String publicId;
+
+  Thumbnail({required this.url, required this.publicId});
 }

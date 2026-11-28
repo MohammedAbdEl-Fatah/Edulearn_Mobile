@@ -1,0 +1,25 @@
+import 'package:edulearn_mobile/core/errors/result.dart';
+import 'package:edulearn_mobile/feature/course/data/datasources/course_remote_data_source.dart';
+import 'package:edulearn_mobile/feature/course/domain/entity/course_entity.dart';
+import 'package:edulearn_mobile/feature/course/domain/params/create_course_params.dart';
+import 'package:edulearn_mobile/feature/course/domain/repository/course_repository.dart';
+
+class CourseRepositoryImpl implements CourseRepository {
+  final CourseRemoteDataSource remoteDataSource;
+
+  CourseRepositoryImpl({required this.remoteDataSource});
+
+  @override
+  Future<Result<CourseEntity>> createCourse({
+    required CreateCourseParams params,
+  }) async {
+    final result = await remoteDataSource.createCourse(params: params);
+    return result.fold((failure) => Failed(failure), (model) => Success(model));
+  }
+
+  @override
+  Future<Result<void>> editCourse() {
+    // TODO: implement editCourse
+    throw UnimplementedError();
+  }
+}
