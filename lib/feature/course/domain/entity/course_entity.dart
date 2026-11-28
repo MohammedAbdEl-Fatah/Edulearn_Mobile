@@ -7,6 +7,8 @@ class CourseEntity {
   final Thumbnail thumbnail;
   final num discount;
   final String category;
+  final String? dateDiscountFrom;
+  final String? dateDiscountTo;
   final List<dynamic> reviews;
   final List<dynamic> sessions;
   final String createdAt;
@@ -21,6 +23,8 @@ class CourseEntity {
     required this.thumbnail,
     required this.discount,
     required this.category,
+    this.dateDiscountFrom,
+    this.dateDiscountTo,
     required this.reviews,
     required this.sessions,
     required this.createdAt,

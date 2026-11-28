@@ -10,7 +10,7 @@ class CourseRemoteDataSourceImpl implements CourseRemoteDataSource {
   final ApiService _apiService;
 
   CourseRemoteDataSourceImpl({required ApiService apiService})
-      : _apiService = apiService;
+    : _apiService = apiService;
 
   @override
   Future<Result<CreateCourseModel>> createCourse({
@@ -21,7 +21,11 @@ class CourseRemoteDataSourceImpl implements CourseRemoteDataSource {
       'description': params.description,
       'price': params.price,
       'discount': params.discount,
-      'category': params.category,
+      'category': params.category.value,
+      if (params.dateDiscountFrom != null)
+        'discountStartDate': params.dateDiscountFrom,
+      if (params.dateDiscountTo != null)
+        'discountEndDate': params.dateDiscountTo,
       'thumbnail': await MultipartFile.fromFile(
         params.thumbnail.path,
         filename: params.thumbnail.path.split('/').last,
