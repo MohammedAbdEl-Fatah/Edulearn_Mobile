@@ -46,7 +46,7 @@ class CourseLevelSelector extends StatelessWidget {
               level.displayName,
               style: AppStyle.body.copyWith(
                 color: isSelected
-                    ? Colors.white
+                    ? AppColors.backGround
                     : AppColors.textGray,
               ),
             ),

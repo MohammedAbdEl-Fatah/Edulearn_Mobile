@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/router/app_router.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../widget/custom_app_bar_course.dart';
+import '../widget/manage_course_screen.dart';
 
 class MyCourseTeacher extends StatelessWidget {
   const MyCourseTeacher({super.key});
@@ -12,7 +13,9 @@ class MyCourseTeacher extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: const CustomAppBarCourse(),
-      body: const EmptyTeacherCourseList(),
+      //todo has data
+      // body: const EmptyTeacherCourseList(),
+      body: const ManageCourseScreen(),
       floatingActionButton: FloatingActionButton(
         elevation: 0.8,
         backgroundColor: AppColors.primaryDefault.withAlpha(
