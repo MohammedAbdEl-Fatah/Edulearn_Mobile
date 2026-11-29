@@ -13,6 +13,7 @@ import 'package:image_picker/image_picker.dart';
 
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/extension.dart';
+import '../../../../core/widgets/app_snack_bar.dart';
 import '../../../../core/widgets/button.dart';
 import '../widget/course_level_selector.dart';
 import '../widget/course_thumbnail_picker.dart';
@@ -94,26 +95,16 @@ class _CreateCourseState extends State<CreateCourse> {
       return;
     }
     if (!_validateDiscountDates()) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Please select a valid discount date range'),
-        ),
-      );
+      AppSnackBar.warning(context, 'Please select a valid discount date range');
       return;
     }
     if (_selectedLevel == null) {
-      //TODO refactor coding and desigin snackbarworn
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Please select a course level')),
-      );
+      AppSnackBar.warning(context, 'Please select a course level');
       return;
     }
 
     if (_thumbnailImage == null) {
-      //TODO refactor coding and desigin snackbar worn
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Please select a thumbnail')),
-      );
+      AppSnackBar.warning(context, 'Please select a thumbnail');
       return;
     }
 
@@ -142,16 +133,10 @@ class _CreateCourseState extends State<CreateCourse> {
       child: BlocConsumer<CreateCourseCubit, CreateCourseState>(
         listener: (context, state) {
           if (state is CreateCourseSuccess) {
-            //TODO refactor coding and desigin snackbar success
-            ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(content: Text('Course created successfully')),
-            );
+            AppSnackBar.success(context, "Course created successfully");
             Navigator.pop(context);
           } else if (state is CreateCourseFailure) {
-            //TODO refactor coding and desigin snackbar failure
-            ScaffoldMessenger.of(
-              context,
-            ).showSnackBar(SnackBar(content: Text(state.message)));
+            AppSnackBar.error(context, state.message);
           }
         },
         builder: (context, state) {
