@@ -43,13 +43,13 @@ class CourseRemoteDataSourceImpl implements CourseRemoteDataSource {
   }
 
   @override
-  Future<Result<CourseListItemModel>> getMyCourseTeacher() async {
+  Future<Result<List<CourseListItemModel>>> getMyCourseTeacher() async {
     final id = await SecureStorage().getUserId();
     final path = CourseEndPoint.getMyCourseTeacher + id!;
-    return _apiService.get<CourseListItemModel>(
+    return _apiService.get<List<CourseListItemModel>>(
       path: path,
       parser: (json) =>
-          CourseListItemModel.fromJson(json as Map<String, dynamic>),
+          CourseListItemModel.fromJsonList(json as Map<String, dynamic>),
     );
   }
 }

@@ -9,5 +9,5 @@ abstract class CourseRemoteDataSource {
     required CreateCourseParams params,
   });
 
-  Future<Result<CourseListItemModel>> getMyCourseTeacher();
+  Future<Result<List<CourseListItemModel>>> getMyCourseTeacher();
 }

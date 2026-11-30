@@ -11,7 +11,7 @@ abstract class CourseRepository {
   Future<Result<void>> editCourse();
   //TODO:in new version add discount
   //student
-  Future<Result<CourseListItemEntity>> getMyCourseTeacher();
+  Future<Result<List<CourseListItemEntity>>> getMyCourseTeacher();
   //tODO:implement fetch data for student
-  Future<Result<CourseListItemEntity>> getMyCourseStudent();
+  Future<Result<List<CourseListItemEntity>>> getMyCourseStudent();
 }

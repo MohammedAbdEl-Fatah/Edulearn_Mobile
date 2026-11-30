@@ -1,12 +1,11 @@
 import 'package:edulearn_mobile/core/theme/app_colors.dart';
-import 'package:edulearn_mobile/core/theme/app_images.dart';
 import 'package:edulearn_mobile/core/theme/app_style.dart';
 import 'package:edulearn_mobile/core/theme/extension.dart';
 import 'package:edulearn_mobile/feature/course/domain/entity/status_course.dart';
+import 'package:edulearn_mobile/feature/course/presentation/cubit/get_my_course_teacher/get_my_course_teacher_cubit.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_slidable/flutter_slidable.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
-import 'item_coures_widget.dart';
 import 'slidable_item_course.dart';
 import 'status_course_widget.dart';
 
@@ -19,12 +18,19 @@ class ManageCourseScreen extends StatefulWidget {
 
 class _ManageCourseScreenState extends State<ManageCourseScreen> {
   StatusCourse _selectStatusCourse = StatusCourse.all;
+
+  @override
+  void initState() {
+    super.initState();
+    context.read<GetMyCourseTeacherCubit>().getMyCourseTeacher();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const .symmetric(horizontal: 22, vertical: 20),
+      padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 20),
       child: Column(
-        crossAxisAlignment: .start,
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const Text("Made by you", style: AppStyle.h1),
           SizedBox(height: context.h(3)),
@@ -44,15 +50,39 @@ class _ManageCourseScreenState extends State<ManageCourseScreen> {
           ),
           SizedBox(height: context.h(6)),
           //item of course
-          SlidableItemCourseWidget(
-            onEdit: () {},
-            onDelete: () {},
-            courseName: "Name of Course",
-            studentCount: 123,
-            lessonCount: 1321,
-            price: 31,
-            status: StatusCourse.published.name,
-            image: 'https://cdn-icons-png.flaticon.com/512/2333/2333536.png',
+          Expanded(
+            child:
+                BlocBuilder<GetMyCourseTeacherCubit, GetMyCourseTeacherState>(
+                  builder: (context, state) {
+                    if (state is GetMyCourseTeacherLoading) {
+                      return const Center(child: CircularProgressIndicator());
+                    } else if (state is GetMyCourseTeacherSuccess) {
+                      final courses = state.courses;
+                      if (courses.isEmpty) {
+                        return const Center(child: Text("No courses found"));
+                      }
+                      return ListView.builder(
+                        itemCount: courses.length,
+                        itemBuilder: (context, index) {
+                          final course = courses[index];
+                          return SlidableItemCourseWidget(
+                            onEdit: () {},
+                            onDelete: () {},
+                            courseName: course.title,
+                            studentCount: course.countStudent,
+                            lessonCount: course.countLesson,
+                            price: course.price.toDouble(),
+                            status: course.statusCourse,
+                            image: course.thumbnail.url,
+                          );
+                        },
+                      );
+                    } else if (state is GetMyCourseTeacherFailure) {
+                      return Center(child: Text(state.message));
+                    }
+                    return const SizedBox.shrink();
+                  },
+                ),
           ),
         ],
       ),

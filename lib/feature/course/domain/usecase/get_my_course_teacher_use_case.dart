@@ -6,7 +6,7 @@ import '../repository/course_repository.dart';
 class GetMyCourseTeacherUseCase {
   GetMyCourseTeacherUseCase({required this.repository});
   final CourseRepository repository;
-  Future<Result<CourseListItemEntity>> call() {
+  Future<Result<List<CourseListItemEntity>>> call() {
     return repository.getMyCourseTeacher();
   }
 }

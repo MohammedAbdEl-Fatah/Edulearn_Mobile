@@ -1,4 +1,5 @@
 import 'package:edulearn_mobile/feature/course/domain/entity/course_list_item_entity.dart';
+import 'package:edulearn_mobile/feature/course/domain/entity/thumbnail.dart';
 
 class CourseListItemModel extends CourseListItemEntity {
   CourseListItemModel({
@@ -12,16 +13,26 @@ class CourseListItemModel extends CourseListItemEntity {
     required super.countLesson,
   });
   factory CourseListItemModel.fromJson(Map<String, dynamic> json) {
-    final mainData = json["data"];
     return CourseListItemModel(
-      id: mainData['id'],
-      title: mainData['title'],
-      price: mainData['price'],
-      thumbnail: mainData['thumbnail'],
-      statusCourse: mainData['statusCourse'],
-      totalPrice: mainData['totalPrice'],
-      countStudent: mainData['countStudent'],
-      countLesson: mainData['countLesson'],
+      id: json['id'],
+      title: json['title'],
+      price: json['price'],
+      thumbnail: Thumbnail(
+        url: json['thumbnail']['url'],
+        publicId: json['thumbnail']['publicId'],
+      ),
+      statusCourse: json['statusCourse'],
+      totalPrice: json['totalPrice'],
+      countStudent: json['countStudent'],
+      countLesson: json['countLesson'],
     );
+  }
+  static List<CourseListItemModel> fromJsonList(Map<String, dynamic> json) {
+    final dataList = json['data'] as List<dynamic>;
+    return dataList
+        .map(
+          (json) => CourseListItemModel.fromJson(json as Map<String, dynamic>),
+        )
+        .toList();
   }
 }

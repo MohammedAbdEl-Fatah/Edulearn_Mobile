@@ -25,13 +25,13 @@ class CourseRepositoryImpl implements CourseRepository {
   }
 
   @override
-  Future<Result<CourseListItemEntity>> getMyCourseStudent() {
+  Future<Result<List<CourseListItemEntity>>> getMyCourseStudent() {
     // TODO: implement getMyCourseStudent
     throw UnimplementedError();
   }
 
   @override
-  Future<Result<CourseListItemEntity>> getMyCourseTeacher() async {
+  Future<Result<List<CourseListItemEntity>>> getMyCourseTeacher() async {
     final result = await remoteDataSource.getMyCourseTeacher();
     return result.fold((failure) => Failed(failure), (model) => Success(model));
   }
