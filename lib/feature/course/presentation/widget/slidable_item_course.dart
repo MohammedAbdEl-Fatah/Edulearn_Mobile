@@ -89,7 +89,6 @@ class SlidableItemCourseWidget extends StatelessWidget {
           ),
         ],
       ),
-      //todo:: when implement domain make pramas
       child: ItemCourseWidget(
         courseName: courseName,
         studentCount: studentCount,

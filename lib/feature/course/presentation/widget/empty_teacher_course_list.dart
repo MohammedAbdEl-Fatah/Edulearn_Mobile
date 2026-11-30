@@ -22,8 +22,8 @@ class EmptyTeacherCourseList extends StatelessWidget {
             alignment: .center,
 
             child: Container(
-              padding: .all(37),
-              decoration: BoxDecoration(
+              padding:const .all(37),
+              decoration:const BoxDecoration(
                 color: AppColors.primaryLight,
                 borderRadius: BorderRadius.all(Radius.circular(22.5)),
               ),

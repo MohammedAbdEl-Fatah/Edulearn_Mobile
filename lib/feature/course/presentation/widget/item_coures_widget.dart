@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../core/theme/app_colors.dart';
@@ -45,12 +46,12 @@ class ItemCourseWidget extends StatelessWidget {
             children: [
               ClipRRect(
                 borderRadius: BorderRadius.circular(8),
-                child: Image.network(
-                  image,
+                child: CachedNetworkImage(
+                  imageUrl: image,
                   width: context.w(80),
                   height: context.h(80),
                   fit: BoxFit.cover,
-                  errorBuilder: (_, __, ___) {
+                  errorWidget: (_, __, ___) {
                     return Container(
                       width: context.w(80),
                       height: context.h(80),

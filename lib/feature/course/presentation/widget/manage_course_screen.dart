@@ -3,6 +3,7 @@ import 'package:edulearn_mobile/core/theme/app_style.dart';
 import 'package:edulearn_mobile/core/theme/extension.dart';
 import 'package:edulearn_mobile/feature/course/domain/entity/status_course.dart';
 import 'package:edulearn_mobile/feature/course/presentation/cubit/get_my_course_teacher/get_my_course_teacher_cubit.dart';
+import 'package:edulearn_mobile/feature/course/presentation/widget/empty_teacher_course_list.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -59,7 +60,7 @@ class _ManageCourseScreenState extends State<ManageCourseScreen> {
                     } else if (state is GetMyCourseTeacherSuccess) {
                       final courses = state.courses;
                       if (courses.isEmpty) {
-                        return const Center(child: Text("No courses found"));
+                        return const EmptyTeacherCourseList();
                       }
                       return ListView.builder(
                         itemCount: courses.length,
@@ -78,6 +79,7 @@ class _ManageCourseScreenState extends State<ManageCourseScreen> {
                         },
                       );
                     } else if (state is GetMyCourseTeacherFailure) {
+                      //Todo IMPROVE ui eRROR
                       return Center(child: Text(state.message));
                     }
                     return const SizedBox.shrink();
