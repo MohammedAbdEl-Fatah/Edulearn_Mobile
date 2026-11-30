@@ -30,6 +30,7 @@ dependencies:
   pin_code_fields: ^9.5.1
   flutter_animate: ^4.5.2
   image_picker: ^1.2.4
+  flutter_slidable: ^4.0.3
 
 # 2.4.17+ of the Android plugin requires AGP 8.13.1 / Kotlin 2.3.0.
 # Pin to a version that builds with this project's AGP 8.11 toolchain.

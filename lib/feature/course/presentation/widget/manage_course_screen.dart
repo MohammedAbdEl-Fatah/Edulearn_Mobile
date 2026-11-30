@@ -1,9 +1,13 @@
 import 'package:edulearn_mobile/core/theme/app_colors.dart';
+import 'package:edulearn_mobile/core/theme/app_images.dart';
 import 'package:edulearn_mobile/core/theme/app_style.dart';
 import 'package:edulearn_mobile/core/theme/extension.dart';
 import 'package:edulearn_mobile/feature/course/domain/entity/status_course.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_slidable/flutter_slidable.dart';
 
+import 'item_coures_widget.dart';
+import 'slidable_item_course.dart';
 import 'status_course_widget.dart';
 
 class ManageCourseScreen extends StatefulWidget {
@@ -38,7 +42,18 @@ class _ManageCourseScreenState extends State<ManageCourseScreen> {
               });
             },
           ),
+          SizedBox(height: context.h(6)),
           //item of course
+          SlidableItemCourseWidget(
+            onEdit: () {},
+            onDelete: () {},
+            courseName: "Name of Course",
+            studentCount: 123,
+            lessonCount: 1321,
+            price: 31,
+            status: StatusCourse.published.name,
+            image: 'https://cdn-icons-png.flaticon.com/512/2333/2333536.png',
+          ),
         ],
       ),
     );
