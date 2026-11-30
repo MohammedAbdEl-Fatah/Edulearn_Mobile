@@ -2,6 +2,8 @@ import 'package:dio/dio.dart';
 import 'package:edulearn_mobile/core/errors/result.dart';
 import 'package:edulearn_mobile/core/network/api_service.dart';
 import 'package:edulearn_mobile/core/network/end_piont_api.dart';
+import 'package:edulearn_mobile/core/storage/secure_storage.dart';
+import 'package:edulearn_mobile/feature/course/data/model/course_list_item_model.dart';
 import 'package:edulearn_mobile/feature/course/data/model/create_course_model.dart';
 import 'package:edulearn_mobile/feature/course/domain/params/create_course_params.dart';
 import 'course_remote_data_source.dart';
@@ -37,6 +39,17 @@ class CourseRemoteDataSourceImpl implements CourseRemoteDataSource {
       formData: formData,
       parser: (json) =>
           CreateCourseModel.fromJson(json as Map<String, dynamic>),
+    );
+  }
+
+  @override
+  Future<Result<CourseListItemModel>> getMyCourseTeacher() async {
+    final id = await SecureStorage().getUserId();
+    final path = CourseEndPoint.getMyCourseTeacher + id!;
+    return _apiService.get<CourseListItemModel>(
+      path: path,
+      parser: (json) =>
+          CourseListItemModel.fromJson(json as Map<String, dynamic>),
     );
   }
 }

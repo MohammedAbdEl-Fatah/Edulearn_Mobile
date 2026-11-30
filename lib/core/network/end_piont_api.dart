@@ -19,4 +19,5 @@ class UserEndPoint {
 class CourseEndPoint {
   CourseEndPoint._();
   static const String createCourse = "/v2/course/create-course";
+  static const String getMyCourseTeacher = "/v2/course/my-courses-teacher/";
 }

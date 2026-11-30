@@ -1,5 +1,7 @@
 import 'package:edulearn_mobile/feature/course/domain/entity/course_entity.dart';
 
+import '../../domain/entity/thumbnail.dart';
+
 class CreateCourseModel extends CourseEntity {
   CreateCourseModel({
     required super.id,

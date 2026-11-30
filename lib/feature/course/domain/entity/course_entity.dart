@@ -1,3 +1,5 @@
+import 'thumbnail.dart';
+
 class CourseEntity {
   final String id;
   final String instructorId;
@@ -30,11 +32,4 @@ class CourseEntity {
     required this.createdAt,
     required this.updatedAt,
   });
-}
-
-class Thumbnail {
-  final String url;
-  final String publicId;
-
-  Thumbnail({required this.url, required this.publicId});
 }
