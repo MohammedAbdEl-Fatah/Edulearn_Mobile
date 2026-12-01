@@ -7,6 +7,7 @@ import 'package:edulearn_mobile/feature/course/presentation/widget/empty_teacher
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../core/router/app_router.dart';
 import 'slidable_item_course.dart';
 import 'status_course_widget.dart';
 
@@ -67,7 +68,9 @@ class _ManageCourseScreenState extends State<ManageCourseScreen> {
                         itemBuilder: (context, index) {
                           final course = courses[index];
                           return SlidableItemCourseWidget(
-                            onEdit: () {},
+                            onEdit: () {
+                              Navigator.pushNamed(context, RouterName.editInformationCourse, arguments: course);
+                            },
                             onDelete: () {},
                             courseName: course.title,
                             studentCount: course.countStudent,

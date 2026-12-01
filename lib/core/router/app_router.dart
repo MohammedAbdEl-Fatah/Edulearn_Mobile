@@ -77,6 +77,11 @@ class AppRouter {
           builder: (_) => const CreateCourse(),
           settings: setting,
         );
+      case RouterName.editInformationCourse:
+        return MaterialPageRoute(
+          builder: (_) => const CreateCourse(),
+          settings: setting,
+        );
 
       ///home screen
       case RouterName.home:
