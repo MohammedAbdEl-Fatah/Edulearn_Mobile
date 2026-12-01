@@ -1,3 +1,4 @@
+import 'package:edulearn_mobile/core/theme/app_style.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
 
@@ -30,21 +31,36 @@ class SlidableItemCourseWidget extends StatelessWidget {
       context: context,
       builder: (dialogContext) {
         return AlertDialog(
-          title: const Text("Delete Course"),
-          content: Text("Are you sure you want to delete $courseName?"),
+          backgroundColor: AppColors.backGround,
+          title: const Text("Delete Course", style: AppStyle.h2),
+          content: Text.rich(
+            TextSpan(
+              text: "Are you sure you want to delete ",
+              children: [
+                TextSpan(text: courseName, style: AppStyle.captionSemiBold),
+                const TextSpan(text: "?"),
+              ],
+            ),
+          ),
           actions: [
             TextButton(
               onPressed: () {
                 Navigator.pop(dialogContext, false);
               },
-              child: const Text("Cancel"),
+              child: Text(
+                "Cancel",
+                style: AppStyle.body.copyWith(color: AppColors.successDefault),
+              ),
             ),
 
             TextButton(
               onPressed: () {
                 Navigator.pop(dialogContext, true);
               },
-              child: const Text("Delete", style: TextStyle(color: Colors.red)),
+              child: Text(
+                "Delete",
+                style: AppStyle.body.copyWith(color: AppColors.errorDefault),
+              ),
             ),
           ],
         );
