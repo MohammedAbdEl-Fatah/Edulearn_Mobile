@@ -63,13 +63,19 @@ class _ManageCourseScreenState extends State<ManageCourseScreen> {
                       if (courses.isEmpty) {
                         return const EmptyTeacherCourseList();
                       }
-                      return ListView.builder(
+                      return ListView.separated(
+                        separatorBuilder: (context, index) =>
+                            SizedBox(height: context.h(12)),
                         itemCount: courses.length,
                         itemBuilder: (context, index) {
                           final course = courses[index];
                           return SlidableItemCourseWidget(
                             onEdit: () {
-                              Navigator.pushNamed(context, RouterName.editInformationCourse, arguments: course);
+                              Navigator.pushNamed(
+                                context,
+                                RouterName.editInformationCourse,
+                                arguments: course,
+                              );
                             },
                             onDelete: () {},
                             courseName: course.title,
