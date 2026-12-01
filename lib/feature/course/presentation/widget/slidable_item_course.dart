@@ -8,6 +8,7 @@ import 'item_coures_widget.dart';
 class SlidableItemCourseWidget extends StatelessWidget {
   const SlidableItemCourseWidget({
     super.key,
+    required this.courseId,
     required this.onEdit,
     required this.onDelete,
     required this.courseName,
@@ -17,6 +18,7 @@ class SlidableItemCourseWidget extends StatelessWidget {
     required this.status,
     required this.image,
   });
+  final String courseId;
   final VoidCallback onEdit;
   final VoidCallback onDelete;
   final String courseName;
@@ -75,7 +77,7 @@ class SlidableItemCourseWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Slidable(
-      key: const ValueKey('courseName'),
+      key: ValueKey(courseId),
       startActionPane: ActionPane(
         motion: const BehindMotion(),
         extentRatio: 0.25,

@@ -20,7 +20,7 @@ part 'router_name.dart';
 
 class AppRouter {
   AppRouter._();
-  static Route<MaterialPageRoute> generateRoute(RouteSettings setting) {
+  static Route<dynamic> generateRoute(RouteSettings setting) {
     switch (setting.name) {
       case RouterName.authGate:
         return MaterialPageRoute(builder: (_) => const AuthGate());

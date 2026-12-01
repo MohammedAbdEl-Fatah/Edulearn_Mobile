@@ -14,7 +14,7 @@ class CourseListItemModel extends CourseListItemEntity {
   });
   factory CourseListItemModel.fromJson(Map<String, dynamic> json) {
     return CourseListItemModel(
-      id: json['id'],
+      id: (json['id'] ?? json['_id']).toString(),
       title: json['title'],
       price: json['price'],
       thumbnail: Thumbnail(

@@ -9,6 +9,8 @@ import 'package:edulearn_mobile/feature/course/presentation/cubit/create_course/
 import 'package:edulearn_mobile/feature/course/presentation/cubit/get_my_course_teacher/get_my_course_teacher_cubit.dart';
 
 import '../../core/di/injection_container.dart';
+import 'domain/usecase/delete_course_use_case.dart';
+import 'presentation/cubit/delete_course/delete_course_cubit.dart';
 
 void setupCourseDependencies() {
   // Data
@@ -27,10 +29,12 @@ void setupCourseDependencies() {
   sl.registerLazySingleton(
     () => GetMyCourseTeacherUseCase(repository: sl<CourseRepository>()),
   );
+  sl.registerLazySingleton(() => DeleteCourseUseCase(repository: sl<CourseRepository>()));
 
   // Cubits
   sl.registerFactory(() => CreateCourseCubit(sl<CreateCourseUseCase>()));
   sl.registerFactory(
     () => GetMyCourseTeacherCubit(sl<GetMyCourseTeacherUseCase>()),
   );
+  sl.registerFactory(() => DeleteCourseCubit(deleteCourseUseCase: sl<DeleteCourseUseCase>()));
 }

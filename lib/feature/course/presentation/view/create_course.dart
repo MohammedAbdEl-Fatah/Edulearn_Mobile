@@ -134,7 +134,7 @@ class _CreateCourseState extends State<CreateCourse> {
         listener: (context, state) {
           if (state is CreateCourseSuccess) {
             AppSnackBar.success(context, "Course created successfully");
-            Navigator.pop(context);
+            Navigator.pop(context, true);
           } else if (state is CreateCourseFailure) {
             AppSnackBar.error(context, state.message);
           }

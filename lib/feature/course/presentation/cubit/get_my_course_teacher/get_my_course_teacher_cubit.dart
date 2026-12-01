@@ -11,7 +11,9 @@ class GetMyCourseTeacherCubit extends Cubit<GetMyCourseTeacherState> {
   final GetMyCourseTeacherUseCase getMyCourseTeacherUseCase;
 
   Future<void> getMyCourseTeacher() async {
-    emit(GetMyCourseTeacherLoading());
+    if (state is! GetMyCourseTeacherSuccess) {
+      emit(GetMyCourseTeacherLoading());
+    }
     final result = await getMyCourseTeacherUseCase();
     result.fold(
       (f) => emit(GetMyCourseTeacherFailure(message: f.message)),

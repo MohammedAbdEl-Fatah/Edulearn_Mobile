@@ -57,6 +57,9 @@ class CourseRemoteDataSourceImpl implements CourseRemoteDataSource {
   @override
   Future<Result<DeleteCourseModel>> deleteCourse({required String id}) {
     final String path = CourseEndPoint.deleteCourse + id;
-    return _apiService.delete(path: path);
+    return _apiService.delete<DeleteCourseModel>(
+      path: path,
+      parser: DeleteCourseModel.fromJson,
+    );
   }
 }

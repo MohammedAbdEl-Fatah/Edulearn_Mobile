@@ -24,7 +24,7 @@ class StatusCourseWidget extends StatelessWidget {
           onTap: () => onChanged(e),
           borderRadius: BorderRadius.circular(20),
           child: Container(
-            padding: const .symmetric(horizontal: 16, vertical: 8),
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
             decoration: BoxDecoration(
               color: isSelected
                   ? AppColors.primaryDefault
