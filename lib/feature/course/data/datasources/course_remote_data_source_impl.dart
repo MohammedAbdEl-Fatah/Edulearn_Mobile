@@ -5,6 +5,7 @@ import 'package:edulearn_mobile/core/network/end_piont_api.dart';
 import 'package:edulearn_mobile/core/storage/secure_storage.dart';
 import 'package:edulearn_mobile/feature/course/data/model/course_list_item_model.dart';
 import 'package:edulearn_mobile/feature/course/data/model/create_course_model.dart';
+import 'package:edulearn_mobile/feature/course/data/model/delete_course_model.dart';
 import 'package:edulearn_mobile/feature/course/domain/params/create_course_params.dart';
 import 'course_remote_data_source.dart';
 
@@ -51,5 +52,11 @@ class CourseRemoteDataSourceImpl implements CourseRemoteDataSource {
       parser: (json) =>
           CourseListItemModel.fromJsonList(json as Map<String, dynamic>),
     );
+  }
+
+  @override
+  Future<Result<DeleteCourseModel>> deleteCourse({required String id}) {
+    final String path = CourseEndPoint.deleteCourse + id;
+    return _apiService.delete(path: path);
   }
 }

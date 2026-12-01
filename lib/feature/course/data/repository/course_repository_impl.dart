@@ -2,6 +2,7 @@ import 'package:edulearn_mobile/core/errors/result.dart';
 import 'package:edulearn_mobile/feature/course/data/datasources/course_remote_data_source.dart';
 import 'package:edulearn_mobile/feature/course/domain/entity/course_entity.dart';
 import 'package:edulearn_mobile/feature/course/domain/entity/course_list_item_entity.dart';
+import 'package:edulearn_mobile/feature/course/domain/entity/delete_course_entity.dart';
 import 'package:edulearn_mobile/feature/course/domain/params/create_course_params.dart';
 import 'package:edulearn_mobile/feature/course/domain/repository/course_repository.dart';
 
@@ -33,6 +34,12 @@ class CourseRepositoryImpl implements CourseRepository {
   @override
   Future<Result<List<CourseListItemEntity>>> getMyCourseTeacher() async {
     final result = await remoteDataSource.getMyCourseTeacher();
+    return result.fold((failure) => Failed(failure), (model) => Success(model));
+  }
+
+  @override
+  Future<Result<DeleteCourseEntity>> deleteCourse({required String id}) async {
+    final result = await remoteDataSource.deleteCourse(id: id);
     return result.fold((failure) => Failed(failure), (model) => Success(model));
   }
 }
