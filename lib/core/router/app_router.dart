@@ -2,6 +2,7 @@ import 'package:edulearn_mobile/core/theme/app_style.dart';
 import 'package:edulearn_mobile/feature/auth/presentation/view/auth_gate.dart';
 import 'package:edulearn_mobile/feature/auth/presentation/view/confirm_email_screen.dart';
 import 'package:edulearn_mobile/feature/auth/presentation/view/login_screen.dart';
+import 'package:edulearn_mobile/feature/course/presentation/view/edit_information_course.dart';
 import 'package:edulearn_mobile/feature/onbording/presentation/view/onbording_screen.dart';
 import 'package:edulearn_mobile/feature/splash/presentation/splash_screen.dart';
 import 'package:flutter/material.dart';
@@ -79,7 +80,7 @@ class AppRouter {
         );
       case RouterName.editInformationCourse:
         return MaterialPageRoute(
-          builder: (_) => const CreateCourse(),
+          builder: (_) => const EditInformationCourse(),
           settings: setting,
         );
 
