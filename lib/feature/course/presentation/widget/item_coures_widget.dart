@@ -1,4 +1,5 @@
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:edulearn_mobile/feature/course/domain/entity/status_course.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../core/theme/app_colors.dart';
@@ -85,13 +86,13 @@ class ItemCourseWidget extends StatelessWidget {
                         vertical: 3,
                       ),
                       decoration: BoxDecoration(
-                        color: AppColors.successLight,
+                        color:status == StatusCourse.published.name ? AppColors.successLight : AppColors.textGray.withValues(alpha: 0.1),
                         borderRadius: BorderRadius.circular(4),
                       ),
                       child: Text(
                         status,
                         style: AppStyle.smallSemiBold.copyWith(
-                          color: AppColors.successDark,
+                          color:status == StatusCourse.published.name ? AppColors.successDark : AppColors.textGray,
                         ),
                       ),
                     ),
