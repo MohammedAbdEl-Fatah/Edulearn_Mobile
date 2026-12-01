@@ -14,7 +14,7 @@ class MyCourseTeacher extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: const CustomAppBarCourse(),
+      appBar: const CustomAppBarCourse(title: "My Courses"),
       body: BlocProvider(
         create: (context) => sl<GetMyCourseTeacherCubit>(),
         child: const ManageCourseScreen(),

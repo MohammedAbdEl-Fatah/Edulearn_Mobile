@@ -6,8 +6,8 @@ import '../../../../core/theme/extension.dart';
 
 class CustomAppBarCourse extends StatelessWidget
     implements PreferredSizeWidget {
-  const CustomAppBarCourse({super.key});
-
+  const CustomAppBarCourse({super.key, required this.title});
+  final String title;
   @override
   Widget build(BuildContext context) {
     return AppBar(
@@ -15,7 +15,7 @@ class CustomAppBarCourse extends StatelessWidget
         children: [
           Image.asset(AppImages.kLogo),
           SizedBox(width: context.w(10)),
-          const Text("My Courses", style: AppStyle.h3Bold),
+          Text(title, style: AppStyle.h3Bold),
         ],
       ),
     );
